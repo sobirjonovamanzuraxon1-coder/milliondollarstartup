@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceBook Fergana - Book Local Services</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="description" content="Book local services in Fergana: car wash, barbers, repair shops, and more. No phone calls needed.">
+    <script>
+      // Debug helper
+      window.debug = {
+        log: function(...args) {
+          if (window.location.search.includes('debug')) {
+            console.log(...args);
+          }
+        },
+        showState: function() {
+          console.log('Current State:', {
+            currentBusiness: window.currentBusiness,
+            selectedService: window.selectedService,
+            selectedDate: window.selectedDate,
+            selectedTime: window.selectedTime,
+            bookingStep: window.bookingStep
+          });
+       }
+      };
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+          <div class="inspiration-quote">
+            <span class="quote-emoji">🌍</span>
+            <span class="quote-text">To make the world better</span>
+          </div>
+            <div class="logo-container">
+                <div class="logo-icon">📅</div>
+                <div>
+                    <h1 class="logo">ServiceBook Fergana</h1>
+                    <p class="tagline">Book local services instantly</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hamburger Menu Button -->
+        <button class="hamburger-menu" id="hamburger-btn" onclick="toggleSidebar()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar-nav" id="sidebar-nav">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div>
+                        <h4 id="user-name">Guest User</h4>
+                        <p id="user-status">Sign in to access features</p>
+                    </div>
+                </div>
+                <button class="close-sidebar" onclick="toggleSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-item active" onclick="showHomePage(); toggleSidebar()">
+                    <a href="#">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+
+                <li class="menu-item locked" id="nav-bookings" onclick="handleMenuItemClick('bookings')">
+                    <a href="#">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>My Bookings</span>
+                        <span class="lock-icon">🔒</span>
+                    </a>
+                </li>
+
+                <li class="menu-item locked" id="nav-favorites" onclick="handleMenuItemClick('favorites')">
+                    <a href="#">
+                        <i class="fas fa-heart"></i>
+                        <span>Favorites</span>
+                        <span class="lock-icon">🔒</span>
+                    </a>
+                </li>
+
+                <li class="menu-item locked" id="nav-profile" onclick="handleMenuItemClick('profile')">
+                    <a href="#">
+                        <i class="fas fa-user"></i>
+                        <span>My Profile</span>
+                        <span class="lock-icon">🔒</span>
+                    </a>
+                </li>
+
+                <li class="menu-divider"></li>
+
+                <li class="menu-item" id="nav-auth" onclick="handleMenuItemClick('auth')">
+                    <a href="#">
+                        <i class="fas fa-user-plus"></i>
+                        <span id="auth-text">Sign Up / Login</span>
+                    </a>
+                </li>
+
+                <li class="menu-item" onclick="window.open('business-login.html', '_blank'); toggleSidebar()">
+                    <a href="#">
+                        <i class="fas fa-store"></i>
+                        <span>For Businesses</span>
+                    </a>
+                </li>
+
+                <li class="menu-item" onclick="toggleSidebar()">
+                    <a href="#">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Help & Support</span>
+                    </a>
+                </li>
+
+                <li class="menu-item" onclick="toggleSidebar()">
+                    <a href="#">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <p class="app-version">ServiceBook Fergana v1.0</p>
+                <p class="copyright">© 2024 All rights reserved</p>
+            </div>
+        </nav>
+
+        <!-- Overlay when sidebar is open -->
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Search Section -->
+            <section class="hero-search">
+                <h2>Find & Book Local Services</h2>
+                <p class="hero-subtitle">Skip the wait, book in advance with trusted businesses in Fergana</p>
+                
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search for services (car wash, barber, repair, salon...)">
+                        <button id="search-btn" class="search-btn">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="search-suggestions">
+                        <span class="suggestion-label">Popular:</span>
+                        <button class="suggestion-tag" data-search="car wash">Car Wash</button>
+                        <button class="suggestion-tag" data-search="barber">Barber</button>
+                        <button class="suggestion-tag" data-search="salon">Beauty Salon</button>
+                        <button class="suggestion-tag" data-search="repair">Phone Repair</button>
+                        <button class="suggestion-tag" data-search="tailor">Tailor</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Results (Initially hidden) -->
+            <section id="search-results" class="search-results" style="display: none;">
+                <div class="results-header">
+                    <h3>Search Results for "<span id="search-term"></span>"</h3>
+                    <button class="btn-back" onclick="hideResults()">
+                        <i class="fas fa-arrow-left"></i> Back to search
+                    </button>
+                </div>
+                <div class="results-grid" id="results-container">
+                    <!-- Results will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- How it works -->
+            <section id="how-it-works" class="section">
+                <h2 class="section-title">How it works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-icon">🔍</div>
+                        <h3>Search & Find</h3>
+                        <p>Search for any local service in Fergana</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">📅</div>
+                        <h3>Book Slot</h3>
+                        <p>Pick available time that works for you</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">✅</div>
+                        <h3>Get Confirmed</h3>
+                        <p>Receive SMS confirmation instantly</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Services -->
+            <section class="section">
+                <h2 class="section-title">Featured Services in Fergana</h2>
+                <div class="service-categories">
+                    <div class="category-card" data-category="car-wash">
+                        <div class="category-icon">🚗</div>
+                        <h3>Car Wash</h3>
+                        <p>Professional cleaning services</p>
+                    </div>
+                    <div class="category-card" data-category="barber">
+                        <div class="category-icon">✂️</div>
+                        <h3>Barbers</h3>
+                        <p>Haircuts & grooming</p>
+                    </div>
+                    <div class="category-card" data-category="salon">
+                        <div class="category-icon">💇</div>
+                        <h3>Beauty Salons</h3>
+                        <p>Hair, nails, skincare</p>
+                    </div>
+                    <div class="category-card" data-category="repair">
+                        <div class="category-icon">🔧</div>
+                        <h3>Repair Shops</h3>
+                        <p>Phone, electronics repair</p>
+                    </div>
+                    <div class="category-card" data-category="tailor">
+                        <div class="category-icon">🧵</div>
+                        <h3>Tailors</h3>
+                        <p>Clothing alterations</p>
+                    </div>
+                    <div class="category-card" data-category="other">
+                        <div class="category-icon">🏪</div>
+                        <h3>Other Services</h3>
+                        <p>Various local businesses</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- For Businesses -->
+            <section class="section business-section">
+                <h2 class="section-title">For Service Businesses</h2>
+                <p class="section-description">Grow your business with online bookings</p>
+                
+                <div class="business-benefits">
+                    <div class="benefit">
+                        <i class="fas fa-phone-slash benefit-icon"></i>
+                        <h4>No Phone Calls</h4>
+                        <p>Reduce phone interruptions and missed calls</p>
+                    </div>
+                    <div class="benefit">
+                        <i class="fas fa-users benefit-icon"></i>
+                        <h4>More Customers</h4>
+                        <p>Get discovered by new customers in Fergana</p>
+                    </div>
+                    <div class="benefit">
+                        <i class="fas fa-calendar-check benefit-icon"></i>
+                        <h4>Reduce No-Shows</h4>
+                        <p>SMS reminders reduce missed appointments</p>
+                    </div>
+                </div>
+                
+                <a href="business-login.html" class="btn btn-primary btn-large">
+                    <i class="fas fa-store"></i> Business Login
+                </a>
+                <p class="small-text">Free for first 3 months for Fergana businesses</p>
+            </section>
+
+            <!-- Business Details Modal -->
+            <div id="business-modal" class="business-modal">
+                <div class="modal-content">
+                    <button class="close-modal" onclick="closeBusinessModal()">×</button>
+                    
+                    <div class="business-header">
+                        <div class="business-logo">🏪</div>
+                        <div>
+                            <h2 id="modal-business-name">Business Name</h2>
+                            <div class="business-meta">
+                                <span class="business-type" id="modal-business-type">Service Type</span>
+                                <span class="business-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span id="modal-business-rating">4.8</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="business-details">
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="modal-business-address">Address will appear here</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="modal-business-hours">9:00 AM - 7:00 PM</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-phone"></i>
+                            <span id="modal-business-phone">+998 XX XXX-XX-XX</span>
+                        </div>
+                    </div>
+                    
+                    <div class="services-section">
+                        <h3>Available Services</h3>
+                        <div id="modal-services-list">
+                            <!-- Services will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-large" onclick="startBooking()">
+                        <i class="fas fa-calendar-plus"></i> Book Appointment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Booking Modal -->
+            <div id="booking-modal" class="booking-modal">
+                <div class="modal-content">
+                    <button class="close-modal" onclick="closeBookingModal()">×</button>
+                    
+                    <!-- Step 1: Service Selection -->
+                    <div id="booking-step-1" class="booking-step active">
+                        <h2>Select Service</h2>
+                        <div id="booking-services-list">
+                            <!-- Services will be populated here -->
+                        </div>
+                        <button class="btn btn-primary" onclick="nextBookingStep()">
+                            Next: Choose Time
+                        </button>
+                    </div>
+
+                    <!-- Step 2: Time Selection -->
+                    <div id="booking-step-2" class="booking-step">
+                        <h2>Select Date & Time</h2>
+                        <div class="date-picker-container">
+                            <label>Select Date:</label>
+                            <input type="date" id="booking-date" class="date-picker">
+                        </div>
+                        <div class="time-slots-container">
+                            <label>Available Time Slots:</label>
+                            <div class="time-slots" id="time-slots-list">
+                                <!-- Time slots will be populated here -->
+                            </div>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn btn-secondary" onclick="prevBookingStep()">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <button class="btn btn-primary" onclick="nextBookingStep()">
+                                Next: Your Details
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Customer Details -->
+                    <div id="booking-step-3" class="booking-step">
+                        <h2>Your Details</h2>
+                        
+                        <div class="booking-summary">
+                            <h4>Booking Summary</h4>
+                            <div class="summary-details">
+                                <p><strong>Service:</strong> <span id="summary-service">-</span></p>
+                                <p><strong>Date:</strong> <span id="summary-date">-</span></p>
+                                <p><strong>Time:</strong> <span id="summary-time">-</span></p>
+                                <p><strong>Business:</strong> <span id="summary-business">-</span></p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customer-name">Your Full Name</label>
+                            <input type="text" id="customer-name" class="form-input" placeholder="John Smith">
+                            <div class="error" id="name-error"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customer-phone">Phone Number</label>
+                            <input type="tel" id="customer-phone" class="form-input" placeholder="998 XX XXX-XX-XX">
+                            <div class="error" id="phone-error"></div>
+                            <small class="help-text">We'll send SMS confirmation to this number</small>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button class="btn btn-secondary" onclick="prevBookingStep()">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <button class="btn btn-primary" onclick="submitBooking()">
+                                <i class="fas fa-check"></i> Confirm Booking
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Confirmation -->
+                    <div id="booking-step-4" class="booking-step">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h2>Booking Confirmed!</h2>
+                        
+                        <div class="confirmation-details">
+                            <p><strong>Booking ID:</strong> <span id="confirmation-id">BK123456</span></p>
+                            <p><strong>Business:</strong> <span id="confirmation-business">Business Name</span></p>
+                            <p><strong>Service:</strong> <span id="confirmation-service">Service Name</span></p>
+                            <p><strong>Date & Time:</strong> <span id="confirmation-datetime">Date at Time</span></p>
+                            <p><strong>Customer:</strong> <span id="confirmation-customer">Name</span></p>
+                        </div>
+                        
+                        <div class="confirmation-message">
+                            <i class="fas fa-sms"></i>
+                            <p>SMS confirmation has been sent to your phone.</p>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="closeBookingModal()">
+                            <i class="fas fa-home"></i> Back to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auth Modal (for locked features) -->
+            <div id="auth-modal" class="auth-modal" style="display: none;">
+                <div class="modal-content">
+                    <button class="close-modal" onclick="closeAuthModal()">×</button>
+                    <h3 id="modal-title">Member Feature 🔒</h3>
+                    <p id="modal-message">Create a free account to access your booking history, save favorites, and earn rewards.</p>
+                    <div class="modal-buttons">
+                        <button id="modal-primary-btn" class="btn btn-primary">Sign Up Now</button>
+                        <button id="modal-secondary-btn" class="btn btn-secondary">Maybe Later</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ServiceBook Fergana</h4>
+                    <p>Connecting customers with local service businesses</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> +998 78 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> support@servicebook.uz</p>
+                </div>
+                <div class="footer-section">
+                    <h4>For Businesses</h4>
+                    <a href="business-login.html" class="footer-link">Business Login</a>
+                    <a href="business-signup.html" class="footer-link">Register Business</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 ServiceBook Fergana. All local services, one platform.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

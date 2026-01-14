@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1768325384483",
+    "name": "helloworld",
+    "username": "test@example.com",
+    "phone": "998770093411",
+    "password": "$2a$10$1ovIVeIEypPGXH.Ex111R./RLhA3nzUHyYJdvqxfL.G1GjqUDw93e",
+    "role": "customer",
+    "createdAt": "2026-01-13T17:29:44.505Z",
+    "lastLogin": "2026-01-13T19:16:32.431Z",
+    "stats": {
+      "bookings": 0,
+      "favorites": 0
+    }
+  },
+  {
+    "id": "1768366234801",
+    "name": "maha",
+    "username": "maxahello",
+    "phone": "998770093412",
+    "password": "$2a$10$VTcZVwyBj4qPT7.pr4CAD.nAZhAxbysgFzGrrDgklP1HL0IR1MI5y",
+    "role": "customer",
+    "createdAt": "2026-01-14T04:50:34.810Z",
+    "lastLogin": null,
+    "stats": {
+      "bookings": 0,
+      "favorites": 0
+    }
+  }
+]

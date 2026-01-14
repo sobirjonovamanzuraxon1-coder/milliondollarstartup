@@ -1,0 +1,47 @@
+[
+  {
+    "businessId": "2",
+    "businessName": "Elite Barber House",
+    "serviceId": 4,
+    "serviceName": "Beard Trim",
+    "date": "2026-01-12",
+    "time": "15:30",
+    "customerName": "johnny ins",
+    "customerPhone": "+998 77 665-56-56",
+    "price": 15000,
+    "status": "confirmed",
+    "id": "1768229545069",
+    "createdAt": "2026-01-12T14:52:25.069Z",
+    "bookingId": "SB29545069"
+  },
+  {
+    "businessId": "1",
+    "businessName": "Pro Auto Wash",
+    "serviceId": 2,
+    "serviceName": "Premium Wash",
+    "date": "2026-01-12",
+    "time": "10:00",
+    "customerName": "hellobro",
+    "customerPhone": "+998 23 546-45-43",
+    "price": 50000,
+    "status": "confirmed",
+    "id": "1768229939575",
+    "createdAt": "2026-01-12T14:58:59.575Z",
+    "bookingId": "SB29939575"
+  },
+  {
+    "businessId": "2",
+    "businessName": "Elite Barber House",
+    "serviceId": 4,
+    "serviceName": "Beard Trim",
+    "date": "2026-01-12",
+    "time": "11:30",
+    "customerName": "maxa",
+    "customerPhone": "+998 88 898-98-99",
+    "price": 15000,
+    "status": "confirmed",
+    "id": "1768232958765",
+    "createdAt": "2026-01-12T15:49:18.765Z",
+    "bookingId": "SB32958765"
+  }
+]

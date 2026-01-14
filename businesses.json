@@ -1,0 +1,80 @@
+[
+  {
+    "id": "1",
+    "name": "Pro Auto Wash",
+    "name_uz": "Pro Avtomobil Yuvish",
+    "name_ru": "Про Мойка Авто",
+    "type": "Car Wash",
+    "address": "Avtomobil yuvish markazi, 12, Farg'ona",
+    "phone": "+998781234567",
+    "hours": "8:00 - 20:00",
+    "rating": 4.7,
+    "logo": "🚗",
+    "services": [
+      {
+        "id": 1,
+        "name": "Basic Wash",
+        "name_uz": "Oddiy yuvish",
+        "name_ru": "Обычная мойка",
+        "duration": 30,
+        "price": 25000
+      },
+      {
+        "id": 2,
+        "name": "Premium Wash",
+        "name_uz": "Premium yuvish",
+        "name_ru": "Премиум мойка",
+        "duration": 60,
+        "price": 50000
+      }
+    ],
+    "availableSlots": [
+      "09:00",
+      "09:30",
+      "10:00",
+      "14:00",
+      "15:00"
+    ],
+    "createdAt": "2026-01-12T14:47:51.270Z",
+    "isVerified": true
+  },
+  {
+    "id": "2",
+    "name": "Elite Barber House",
+    "name_uz": "Elite Sartarosh",
+    "name_ru": "Элит Парикмахер",
+    "type": "Barber",
+    "address": "Markaziy ko'cha, 45, Farg'ona",
+    "phone": "+998782345678",
+    "hours": "9:00 - 19:00",
+    "rating": 4.8,
+    "logo": "✂️",
+    "services": [
+      {
+        "id": 3,
+        "name": "Haircut",
+        "name_uz": "Soch olish",
+        "name_ru": "Стрижка",
+        "duration": 30,
+        "price": 30000
+      },
+      {
+        "id": 4,
+        "name": "Beard Trim",
+        "name_uz": "Soqol olish",
+        "name_ru": "Бритье бороды",
+        "duration": 20,
+        "price": 15000
+      }
+    ],
+    "availableSlots": [
+      "10:00",
+      "11:00",
+      "15:00",
+      "16:00",
+      "17:00"
+    ],
+    "createdAt": "2026-01-12T14:47:51.275Z",
+    "isVerified": true
+  }
+]
